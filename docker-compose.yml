@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: ./frontend-service
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_GATEWAY: "http://localhost"
+    depends_on:
+      - report
+      - summary
+      - chat
+
+  report:
+    build: ./report-service
+    ports:
+      - "6001:6001"
+    environment:
+      DB_HOST: "db"
+      DB_PORT: "5432"
+      DB_NAME: "medical_app"
+      DB_USER: "postgres"
+      DB_PASSWORD: "postgres"
+      S3_BUCKET: "your-local-bucket"
+      AWS_REGION: "ca-central-1"
+
+  summary:
+    build: ./summary-service
+    ports:
+      - "6002:6002"
+    environment:
+      DB_HOST: "db"
+      DB_PORT: "5432"
+      DB_NAME: "medical_app"
+      DB_USER: "postgres"
+      DB_PASSWORD: "postgres"
+      AWS_REGION: "ca-central-1"
+
+  chat:
+    build: ./chat-service
+    ports:
+      - "6003:6003"
+    environment:
+      AWS_REGION: "ca-central-1"
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: medical_app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+volumes:
+  dbdata:
+

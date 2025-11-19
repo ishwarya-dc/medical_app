@@ -1,0 +1,7 @@
+flask
+flask-cors
+boto3
+psycopg2-binary
+python-jose
+requests
+
